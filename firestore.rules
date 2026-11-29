@@ -12,11 +12,11 @@ service cloud.firestore {
             !(fieldName in request.resource.data) && !(fieldName in resource.data) :
             // otherwise, both exist
             // and they must contain equal values
-            resource.data[fieldName] != request.resource.data[fieldName];
+            resource.data[fieldName] == request.resource.data[fieldName];
     }
 
     function isAdmin() {
-      return "admin" in request.auth.token ? request.auth.token.admin : false; // return false if it's not defined
+      return request.auth != null && "admin" in request.auth.token ? request.auth.token.admin : false; // return false if it's not defined
     }
 
       allow read, write: if false;

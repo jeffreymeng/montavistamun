@@ -79,7 +79,7 @@ exports.handler = async function (event, context) {
 		if (error.code && error.message) {
 			return {
 				statusCode: 400,
-				body: `{"success":false, "code":"firebase/${error.code}", "message":${error.message}`,
+				body: JSON.stringify({ success: false, code: `firebase/${error.code}`, message: error.message }),
 			};
 		}
 		return {
